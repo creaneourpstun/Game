@@ -2,6 +2,15 @@ import pygame
 import sys
 import ctypes
 import os
+import pygame
+import sys
+import ctypes
+import os
+import random  # 如果你的颜色或者位置用了随机数，加上这个
+
+# 初始化引擎
+pygame.init()
+pygame.font.init()
 # --- 游戏常量 ---
 FPS = 60
 COLOR_BG = (0, 128, 128) # Win98 背景色
@@ -14,25 +23,6 @@ COLOR_BROWN = (139, 69, 19)
 COLOR_WOOD = (210, 180, 140)
 COLOR_PAPER = (255, 255, 255)
 
-# --- 初始化 Pygame ---
-pygame.init()
-def resource_path(relative_path):
-    """ 获取资源文件的绝对路径，兼容打包后的exe环境 """
-    if hasattr(sys, '_MEIPASS'):
-        # 如果是打包后的exe环境，使用临时目录
-        return os.path.join(sys._MEIPASS, relative_path)
-    # 如果是直接运行py代码，使用当前目录
-    return os.path.join(os.path.abspath("."), relative_path)
-# 使用上面的函数来获取音频路径
-bgm_path = resource_path('piano.-soConvert.mp3') 
-
-# 加载音乐
-pygame.mixer.music.load(bgm_path)
-# 设置音量（0.0到1.0之间，0.5就是一半音量，不会太吵）
-pygame.mixer.music.set_volume(0.5)
-# 【核心】播放音乐，参数 -1 代表无限循环！
-pygame.mixer.music.play(-1) 
-
 # 终极核武器：强制告诉 Windows，本应用支持高 DPI，严禁系统自动缩放！
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(1)
@@ -40,11 +30,11 @@ except (AttributeError, OSError):
     pass
 
 # 先获取屏幕信息以支持全屏
-info = pygame.display.Info()
-SCREEN_WIDTH, SCREEN_HEIGHT = info.current_w, info.current_h
-
+screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+SCREEN_WIDTH = screen.get_width()
+SCREEN_HEIGHT = screen.get_height()
 # 直接开启独占全屏！
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.FULLSCREEN)
+screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
 pygame.display.set_caption(" The Diary Mystery ")
 clock = pygame.time.Clock()
 
